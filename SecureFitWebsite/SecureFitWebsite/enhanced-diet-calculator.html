@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Diet Calculator - SecureFit</title>
+    <link rel="stylesheet" href="enhanced-diet.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header" data-header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                SecureFit<span class="span">.</span>
+            </a>
+            <nav class="navbar" data-navbar>
+                <ul class="navbar-list">
+                    <li class="navbar-item">
+                        <a href="index.html" class="navbar-link">Home</a>
+                    </li>
+                    <li class="navbar-item">
+                        <a href="enhanced-diet-calculator.html" class="navbar-link active">Diet Calculator</a>
+                    </li>
+                    <li class="navbar-item">
+                        <a href="blog.html" class="navbar-link">Blog</a>
+                    </li>
+                    <li class="navbar-item">
+                        <a href="contact.html" class="navbar-link">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="calculator-container">
+            <h1>Advanced Diet & Nutrition Calculator</h1>
+            
+            <!-- Step 1: Basic Information -->
+            <section class="calculator-section active" id="basic-info">
+                <h2>Personal Information</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" min="16" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" min="120" max="250" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" min="30" max="300" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="activity-level">Activity Level</label>
+                        <select id="activity-level" required>
+                            <option value="">Select Activity Level</option>
+                            <option value="sedentary">Sedentary (little/no exercise)</option>
+                            <option value="lightly-active">Lightly Active (light exercise 1-3 days/week)</option>
+                            <option value="moderately-active">Moderately Active (moderate exercise 3-5 days/week)</option>
+                            <option value="very-active">Very Active (hard exercise 6-7 days/week)</option>
+                            <option value="extremely-active">Extremely Active (very hard exercise/physical job)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="goal">Fitness Goal</label>
+                        <select id="goal" required>
+                            <option value="">Select Goal</option>
+                            <option value="lose">Lose Weight</option>
+                            <option value="maintain">Maintain Weight</option>
+                            <option value="gain">Gain Weight</option>
+                            <option value="muscle">Build Muscle</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-next" onclick="nextStep()">Next Step</button>
+            </section>
+
+            <!-- Step 2: Dietary Preferences -->
+            <section class="calculator-section" id="dietary-prefs">
+                <h2>Dietary Preferences & Restrictions</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="diet-type">Diet Type</label>
+                        <select id="diet-type" required>
+                            <option value="balanced">Balanced Diet</option>
+                            <option value="keto">Ketogenic</option>
+                            <option value="paleo">Paleo</option>
+                            <option value="vegan">Vegan</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="mediterranean">Mediterranean</option>
+                            <option value="low-carb">Low Carb</option>
+                            <option value="high-protein">High Protein</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Food Allergies</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" value="nuts"> Nuts</label>
+                            <label><input type="checkbox" value="dairy"> Dairy</label>
+                            <label><input type="checkbox" value="gluten"> Gluten</label>
+                            <label><input type="checkbox" value="shellfish"> Shellfish</label>
+                            <label><input type="checkbox" value="eggs"> Eggs</label>
+                            <label><input type="checkbox" value="soy"> Soy</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Medical Conditions</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" value="diabetes"> Diabetes</label>
+                            <label><input type="checkbox" value="hypertension"> High Blood Pressure</label>
+                            <label><input type="checkbox" value="heart-disease"> Heart Disease</label>
+                            <label><input type="checkbox" value="thyroid"> Thyroid Issues</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="step-buttons">
+                    <button class="btn-prev" onclick="prevStep()">Previous</button>
+                    <button class="btn-next" onclick="nextStep()">Calculate</button>
+                </div>
+            </section>
+
+            <!-- Step 3: Results -->
+            <section class="calculator-section" id="results">
+                <h2>Your Personalized Nutrition Plan</h2>
+                
+                <!-- BMR/TDEE Results -->
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Metabolic Rate</h3>
+                        <div class="metric">
+                            <span class="label">BMR:</span>
+                            <span class="value" id="bmr-value">0</span>
+                            <span class="unit">calories/day</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label">TDEE:</span>
+                            <span class="value" id="tdee-value">0</span>
+                            <span class="unit">calories/day</span>
+                        </div>
+                        <div class="metric">
+                            <span class="label">Target Calories:</span>
+                            <span class="value" id="target-calories">0</span>
+                            <span class="unit">calories/day</span>
+                        </div>
+                    </div>
+
+                    <!-- Macro Distribution Chart -->
+                    <div class="result-card">
+                        <h3>Macro Distribution</h3>
+                        <canvas id="macroChart" width="300" height="300"></canvas>
+                        <div class="macro-details">
+                            <div class="macro-item">
+                                <span class="macro-color protein"></span>
+                                <span>Protein: <span id="protein-grams">0</span>g (<span id="protein-percent">0</span>%)</span>
+                            </div>
+                            <div class="macro-item">
+                                <span class="macro-color carbs"></span>
+                                <span>Carbs: <span id="carbs-grams">0</span>g (<span id="carbs-percent">0</span>%)</span>
+                            </div>
+                            <div class="macro-item">
+                                <span class="macro-color fats"></span>
+                                <span>Fats: <span id="fats-grams">0</span>g (<span id="fats-percent">0</span>%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Meal Plan -->
+                <div class="meal-plan-section">
+                    <h3>7-Day Meal Plan</h3>
+                    <div class="meal-plan-container" id="meal-plan-container">
+                        <!-- Meal plan will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Grocery List -->
+                <div class="grocery-section">
+                    <h3>Weekly Grocery List</h3>
+                    <div class="grocery-list" id="grocery-list">
+                        <!-- Grocery list will be generated here -->
+                    </div>
+                </div>
+
+                <!-- Progress Tracking -->
+                <div class="progress-section">
+                    <h3>Progress Tracking</h3>
+                    <div class="progress-controls">
+                        <button onclick="logWeight()" class="btn-secondary">Log Weight</button>
+                        <button onclick="viewProgress()" class="btn-secondary">View Progress</button>
+                        <button onclick="downloadPlan()" class="btn-primary">Download Plan</button>
+                    </div>
+                    <canvas id="progressChart" width="600" height="300"></canvas>
+                </div>
+
+                <div class="step-buttons">
+                    <button class="btn-prev" onclick="prevStep()">Back to Preferences</button>
+                    <button class="btn-primary" onclick="savePlan()">Save Plan</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Weight Logging Modal -->
+    <div id="weight-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Log Your Weight</h3>
+            <form id="weight-form">
+                <div class="form-group">
+                    <label for="new-weight">Weight (kg)</label>
+                    <input type="number" id="new-weight" step="0.1" required>
+                </div>
+                <div class="form-group">
+                    <label for="log-date">Date</label>
+                    <input type="date" id="log-date" required>
+                </div>
+                <button type="submit" class="btn-primary">Log Weight</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="enhanced-diet-calculator.js"></script>
+    <script src="nutrition-database.js"></script>
+</body>
+</html>

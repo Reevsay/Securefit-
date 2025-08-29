@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Diet Calculator Test - SecureFit</title>
+    <link rel="stylesheet" href="enhanced-diet.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #165b33 0%, #0f4a2a 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e9ecef;
+        }
+        .form-section h3 {
+            margin: 0 0 20px 0;
+            color: #165b33;
+            font-size: 1.3em;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9em;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #165b33;
+        }
+        .calculate-btn {
+            background: linear-gradient(135deg, #165b33 0%, #0f4a2a 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(22, 91, 51, 0.3);
+        }
+        .results {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e9ecef;
+        }
+        .results h3 {
+            margin: 0 0 15px 0;
+            color: #165b33;
+            font-size: 1.3em;
+        }
+        .result-item {
+            margin-bottom: 10px;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .result-label {
+            font-weight: 600;
+            color: #165b33;
+        }
+        .result-value {
+            color: #333;
+            font-weight: bold;
+        }
+        .macro-chart {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+        }
+        .recommendations {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e8;
+            border-radius: 10px;
+            border-left: 4px solid #165b33;
+        }
+        .recommendations h4 {
+            margin: 0 0 10px 0;
+            color: #165b33;
+        }
+        .recommendations ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .recommendations li {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SecureFit Diet Calculator</h1>
+            <p>Get your personalized nutrition plan in seconds</p>
+        </div>
+        
+        <div class="content">
+            <!-- Form Section -->
+            <div class="form-section">
+                <h3>📊 Personal Information</h3>
+                <form id="calculatorForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" min="16" max="100" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" min="120" max="250" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" min="30" max="300" step="0.1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activityLevel">Activity Level</label>
+                        <select id="activityLevel" required>
+                            <option value="">Select Activity Level</option>
+                            <option value="sedentary">Sedentary (little/no exercise)</option>
+                            <option value="lightly-active">Lightly Active (1-3 days/week)</option>
+                            <option value="moderately-active">Moderately Active (3-5 days/week)</option>
+                            <option value="very-active">Very Active (6-7 days/week)</option>
+                            <option value="extremely-active">Extremely Active (2x/day)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="goal">Fitness Goal</label>
+                            <select id="goal" required>
+                                <option value="">Select Goal</option>
+                                <option value="lose">Lose Weight</option>
+                                <option value="maintain">Maintain Weight</option>
+                                <option value="gain">Gain Weight</option>
+                                <option value="muscle">Build Muscle</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dietType">Diet Type</label>
+                            <select id="dietType" required>
+                                <option value="">Select Diet Type</option>
+                                <option value="balanced">Balanced Diet</option>
+                                <option value="keto">Ketogenic</option>
+                                <option value="paleo">Paleo</option>
+                                <option value="vegan">Vegan</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="mediterranean">Mediterranean</option>
+                                <option value="low-carb">Low Carb</option>
+                                <option value="high-protein">High Protein</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">🔥 Calculate My Plan</button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="results" style="display: none;">
+                <h3>🎯 Your Nutrition Plan</h3>
+                
+                <div class="result-item">
+                    <span class="result-label">BMR:</span>
+                    <span class="result-value" id="bmr-result">0 cal/day</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">TDEE:</span>
+                    <span class="result-value" id="tdee-result">0 cal/day</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">Target:</span>
+                    <span class="result-value" id="target-result">0 cal/day</span>
+                </div>
+
+                <div class="macro-chart">
+                    <canvas id="macroChart"></canvas>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">🥩 Protein:</span>
+                    <span class="result-value" id="protein-result">0g (0%)</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">🍞 Carbs:</span>
+                    <span class="result-value" id="carbs-result">0g (0%)</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">🥑 Fats:</span>
+                    <span class="result-value" id="fats-result">0g (0%)</span>
+                </div>
+
+                <div class="recommendations">
+                    <h4>💡 Recommendations:</h4>
+                    <ul id="recommendations"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('calculatorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calculateNutrition();
+        });
+
+        function calculateNutrition() {
+            console.log('Starting calculation...');
+
+            // Get form values
+            const age = parseInt(document.getElementById('age').value);
+            const gender = document.getElementById('gender').value;
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const activityLevel = document.getElementById('activityLevel').value;
+            const goal = document.getElementById('goal').value;
+            const dietType = document.getElementById('dietType').value;
+
+            console.log('Form values:', { age, gender, height, weight, activityLevel, goal, dietType });
+
+            // Validate inputs
+            if (!age || !gender || !height || !weight || !activityLevel || !goal || !dietType) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Calculate BMR using Mifflin-St Jeor Equation
+            let bmr;
+            if (gender === 'male') {
+                bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else {
+                bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+            }
+
+            // Calculate TDEE
+            const activityMultipliers = {
+                'sedentary': 1.2,
+                'lightly-active': 1.375,
+                'moderately-active': 1.55,
+                'very-active': 1.725,
+                'extremely-active': 1.9
+            };
+            const tdee = bmr * activityMultipliers[activityLevel];
+
+            // Adjust calories for goal
+            const calorieAdjustments = {
+                'lose': -500,
+                'maintain': 0,
+                'gain': 500,
+                'muscle': 300
+            };
+            const targetCalories = tdee + calorieAdjustments[goal];
+
+            // Calculate macro distribution
+            const macroDistributions = {
+                'balanced': { protein: 25, carbs: 45, fats: 30 },
+                'keto': { protein: 25, carbs: 5, fats: 70 },
+                'paleo': { protein: 30, carbs: 30, fats: 40 },
+                'vegan': { protein: 20, carbs: 55, fats: 25 },
+                'vegetarian': { protein: 22, carbs: 50, fats: 28 },
+                'mediterranean': { protein: 20, carbs: 45, fats: 35 },
+                'low-carb': { protein: 30, carbs: 20, fats: 50 },
+                'high-protein': { protein: 35, carbs: 35, fats: 30 }
+            };
+
+            let macroDistribution = macroDistributions[dietType];
+
+            // Adjust for muscle building
+            if (goal === 'muscle') {
+                macroDistribution.protein = Math.min(macroDistribution.protein + 10, 40);
+                macroDistribution.carbs = Math.max(macroDistribution.carbs - 5, 20);
+                macroDistribution.fats = 100 - macroDistribution.protein - macroDistribution.carbs;
+            }
+
+            // Calculate macro grams
+            const proteinGrams = Math.round((targetCalories * macroDistribution.protein / 100) / 4);
+            const carbsGrams = Math.round((targetCalories * macroDistribution.carbs / 100) / 4);
+            const fatsGrams = Math.round((targetCalories * macroDistribution.fats / 100) / 9);
+
+            console.log('Calculations complete:', {
+                bmr: Math.round(bmr),
+                tdee: Math.round(tdee),
+                targetCalories: Math.round(targetCalories),
+                macroDistribution,
+                proteinGrams,
+                carbsGrams,
+                fatsGrams
+            });
+
+            // Display results
+            document.getElementById('bmr-result').textContent = Math.round(bmr) + ' calories/day';
+            document.getElementById('tdee-result').textContent = Math.round(tdee) + ' calories/day';
+            document.getElementById('target-result').textContent = Math.round(targetCalories) + ' calories/day';
+            
+            document.getElementById('protein-result').textContent = 
+                proteinGrams + 'g (' + macroDistribution.protein + '%)';
+            document.getElementById('carbs-result').textContent = 
+                carbsGrams + 'g (' + macroDistribution.carbs + '%)';
+            document.getElementById('fats-result').textContent = 
+                fatsGrams + 'g (' + macroDistribution.fats + '%)';
+
+            // Create macro chart
+            const ctx = document.getElementById('macroChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Protein', 'Carbs', 'Fats'],
+                    datasets: [{
+                        data: [macroDistribution.protein, macroDistribution.carbs, macroDistribution.fats],
+                        backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56'],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Generate recommendations
+            const recommendations = [];
+            if (goal === 'lose') {
+                recommendations.push('Aim for a moderate calorie deficit of 500 calories per day for safe weight loss');
+                recommendations.push('Focus on high-protein foods to preserve muscle mass during weight loss');
+            } else if (goal === 'gain') {
+                recommendations.push('Eat in a moderate surplus to gain weight gradually');
+                recommendations.push('Include healthy fats and complex carbohydrates in your diet');
+            } else if (goal === 'muscle') {
+                recommendations.push('Consume protein within 30 minutes after workouts for optimal muscle building');
+                recommendations.push('Eat frequent meals throughout the day to maintain energy levels');
+            }
+
+            if (dietType === 'keto') {
+                recommendations.push('Keep carbohydrates under 20-25g per day to maintain ketosis');
+                recommendations.push('Include MCT oil and avocados for healthy fats');
+            } else if (dietType === 'vegan') {
+                recommendations.push('Combine different plant proteins to get all essential amino acids');
+                recommendations.push('Consider B12, vitamin D, and omega-3 supplements');
+            }
+
+            recommendations.push(`Drink at least ${Math.round(weight * 35)}ml of water daily for optimal hydration`);
+
+            const recommendationsList = document.getElementById('recommendations');
+            recommendationsList.innerHTML = '';
+            recommendations.forEach(rec => {
+                const li = document.createElement('li');
+                li.textContent = rec;
+                li.style.marginBottom = '10px';
+                recommendationsList.appendChild(li);
+            });
+
+            // Show results
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
